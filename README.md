@@ -94,6 +94,7 @@ the script was written.
 * [Activate geolocation at startup](./library/ui/activate-geolocation)
 * [Restrict extent](./library/ui/restrict-extent)
 * [Add a right panel with an embedded PDF](./library/ui/embed-pdf-on-right-panel/)
+* [Change the layers order from the layer tree](./library/ui/layer_order), with arrows or drag and drop
 * Deprecated since LWC 3.7
   * [Group collapse](./library/ui/group_collapse), use a QGIS theme and the checkbox at the "Layers" tab in the plugin
   * [Expand/collapse legend when layer toggled](./library/ui/expand-collapse-legend-when-layer-toggled), use a QGIS theme and the checkbox at the "Layers" tab in the plugin
