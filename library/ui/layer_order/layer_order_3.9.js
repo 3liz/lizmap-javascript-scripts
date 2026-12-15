@@ -37,7 +37,9 @@
         if (started) return;
         const ml = lizMap.mainLizmap;
         const treeview = document.querySelector('lizmap-treeview');
-        if (!ml || !ml.state || !treeview) return;   // try again on 'treecreated'
+        // The layer tree must be ready (in LWC 3.9 it is defined during 'uicreated'):
+        // otherwise try again on 'treecreated' or when the element is defined
+        if (!ml || !ml.state || !treeview || typeof treeview._onChange !== 'function') return;
         started = true;
 
         const treeRoot = ml.state.layerTree;       // layer tree (LayerTreeGroupState)
@@ -369,13 +371,13 @@
 
         const toggleBtn = document.createElement('button');
         toggleBtn.id = 'layer-order-toggle';
-        toggleBtn.className = 'btn btn-sm';
+        toggleBtn.className = foldAll ? foldAll.className : 'btn btn-sm';
         toggleBtn.title = 'Change the layers order';
         toggleBtn.innerHTML = '<i class="icon-resize-vertical icon-white"></i>';
 
         const resetBtn = document.createElement('button');
         resetBtn.id = 'layer-order-reset';
-        resetBtn.className = 'btn btn-sm';
+        resetBtn.className = foldAll ? foldAll.className : 'btn btn-sm';
         resetBtn.title = 'Restore the layers order of the project';
         resetBtn.innerHTML = '<i class="icon-refresh icon-white"></i>';
 
@@ -708,4 +710,7 @@
     }
 
     lizMap.events.on({ uicreated: init, treecreated: init });
+    if (window.customElements) {
+        window.customElements.whenDefined('lizmap-treeview').then(() => requestAnimationFrame(init));
+    }
 })();

@@ -38,4 +38,5 @@ lizMap.events.on({
 
 ### Tests
 
-Tested on demo.lizmap.com and with the JavaScript unit test data of Lizmap Web Client (`master`, December 2026).
+Tested on Lizmap Web Client 3.9.10, on demo.lizmap.com, and with the JavaScript unit test data of Lizmap Web Client
+3.9.10 and `master` (December 2026).
